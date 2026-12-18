@@ -1,0 +1,103 @@
+project:
+  name: "house-price-prediction-mlops"
+  stage: "production"
+  version: "1.0.0"
+  random_seed: 42
+
+paths:
+  raw_train: "data/raw/train.csv"
+  raw_test: "data/raw/test.csv"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+  model_artifact: "artifacts/model_pipeline.joblib"
+  metrics_artifact: "artifacts/evaluation_report.json"
+
+data:
+  id_col: "Id"
+  target_col: "SalePrice"
+  expected_raw_rows: 1460
+  expected_feature_count: 79
+  split:
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+
+features:
+  domain_groups:
+    - "area"
+    - "rooms"
+    - "amenities"
+    - "interactions"
+  expected_encoded_features: 251
+
+model:
+  name: "Lasso"
+  target_transform: "log1p"
+  target_inverse_transform: "expm1"
+  params:
+    alpha: 0.00035
+    max_iter: 30000
+    random_state: 42
+
+baseline_benchmarks:
+  train_mae: 12465.12
+  val_mae: 13322.57
+  val_rmse: 18644.60
+  val_r2: 0.9447
+  val_overfit_gap_mae: 857.46
+  test_mae: 14591.27
+  test_rmse: 26441.73
+  test_r2: 0.9081
+  test_mape: 0.0796
+
+quality_gates:
+  QG-01:
+    metric: "test_mae"
+    operator: "<="
+    threshold: 16500.00
+    description: "Holdout Test MAE <= $16,500.00"
+  QG-02:
+    metric: "test_rmse"
+    operator: "<="
+    threshold: 28000.00
+    description: "Holdout Test RMSE <= $28,000.00"
+  QG-03:
+    metric: "test_r2"
+    operator: ">="
+    threshold: 0.9000
+    description: "Holdout Test R2 >= 0.9000"
+  QG-04:
+    metric: "val_overfit_gap_mae"
+    operator: "<="
+    threshold: 2500.00
+    description: "Validation Overfit Gap (Val - Train MAE) <= $2,500.00"
+  QG-05:
+    metric: "inference_integrity"
+    operator: "=="
+    threshold: 1.0
+    description: "Inference Output Integrity (100% finite & > $0)"
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  artifact_location: "./mlruns"
+  experiment_name: "house-price-prediction"
+  registered_model_name: "house-price-lasso"
+  aliases:
+    champion: "champion"
+    challenger: "challenger"
+    previous: "previous"
+
+drift:
+  reports_dir: "reports/drift"
+  figures_dir: "reports/drift/figures"
+  random_seed: 42
+  n_bins: 10
+  psi_epsilon: 0.0001
+  zero_inflated_threshold: 0.85
+  chi2_min_expected: 5.0
+  alpha: 0.05
+  thresholds:
+    psi_moderate: 0.10
+    psi_significant: 0.25
+    dataset_moderate_ratio: 0.10
+  include_prediction_drift: true

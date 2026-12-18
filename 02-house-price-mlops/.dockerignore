@@ -1,0 +1,41 @@
+# Version control & local IDE metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Python virtualenvs & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets & local environment overrides (NEVER bake into images)
+.env
+.env.*
+!.env.example
+
+# Local Windows MLflow state, serialized outputs & datasets
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlruns/
+mlartifacts/
+artifacts/
+models/
+data/
+reports/
+
+# Research artifacts, tests, docs & context snapshots
+notebooks/
+tests/
+scripts/
+*.md
+repo_context.*
+pyproject.toml

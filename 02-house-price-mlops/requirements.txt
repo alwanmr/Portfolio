@@ -1,0 +1,38 @@
+# ==============================================================================
+# House Price Prediction: End-to-End MLOps Pipeline
+# Python Dependencies (Pinned Exact Versions)
+# ==============================================================================
+
+python-dotenv==1.2.4
+
+# --- Core Data Processing & Scientific Computing ---
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1
+pyarrow==19.0.1
+
+# --- Machine Learning & Serialization ---
+scikit-learn==1.5.2
+joblib==1.6.0
+
+# --- Configuration Management ---
+pyyaml==6.0.5
+
+# --- Experiment Tracking & Model Registry ---
+mlflow==2.22.5
+sqlalchemy==2.0.59
+
+# --- Model Serving API & Schema Validation ---
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+pydantic==2.14.4
+
+# --- Observability, Metrics & Drift Monitoring ---
+prometheus-client==0.27.0
+
+# --- Visualization & Drift Plots ---
+matplotlib==3.11.2
+
+# --- Testing & Code Quality ---
+pytest==8.4.2
+httpx==0.29.0

@@ -1,0 +1,7 @@
+# Optional dependencies for running exploratory notebooks only.
+# Production training, API serving, Docker, and drift reports use ../requirements.txt.
+
+xgboost
+seaborn
+jupyter
+ipykernel

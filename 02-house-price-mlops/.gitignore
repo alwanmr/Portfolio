@@ -1,0 +1,78 @@
+# ==============================================================================
+# 1. Virtual Environments
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================================================================
+# 2. Python Bytecode, Caches & Build Artifacts
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# 3. Environment Variables & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# 4. Processed Data & Serialized Model Artifacts
+# ==============================================================================
+data/processed/
+artifacts/
+*.joblib
+*.pkl
+
+# ==============================================================================
+# 5. Experiment Tracking & Monitoring Outputs
+# ==============================================================================
+mlruns/
+mlartifacts/
+reports/drift/*.html
+
+# ==============================================================================
+# 6. Jupyter Notebook Checkpoints
+# ==============================================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ==============================================================================
+# 7. IDE & Operating System Files
+# ==============================================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==============================================================================
+# 8. MLflow local tracking store & artifacts
+# ==============================================================================
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+# ==============================================================================
+# Drift reports, figures, and screenshots are intentionally versioned as portfolio evidence.
+# ==============================================================================
+# (Only ignore temporary HTML drafts if any are generated later.)
+!reports/drift/
+!reports/drift/*.json
+!reports/drift/*.md
+!reports/drift/figures/
+!reports/drift/figures/*.png
+!docs/
+!docs/screenshots/
+!docs/screenshots/*.png

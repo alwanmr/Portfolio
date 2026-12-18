@@ -1,0 +1,62 @@
+groups:
+  - name: house_price_api_alerts
+    interval: 10s
+    rules:
+      - alert: HousePriceAPIDown
+        expr: up{job="house-price-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: house-price-api
+        annotations:
+          summary: "House Price API target is unreachable"
+          description: "Prometheus cannot scrape api:8000/metrics for more than 1 minute."
+
+      - alert: HousePriceModelNotLoaded
+        expr: model_loaded == 0
+        for: 2m
+        labels:
+          severity: critical
+          service: house-price-api
+        annotations:
+          summary: "No MLflow model is currently loaded"
+          description: "model_loaded has remained 0 (degraded state) for more than 2 minutes."
+
+      - alert: HousePriceHighErrorRate5xx
+        expr: >-
+          (sum(rate(http_requests_total{endpoint!="/health",status_code=~"5.."}[5m])) or vector(0))
+          / clamp_min(sum(rate(http_requests_total{endpoint!="/health"}[5m])), 0.001) > 0.05
+          and sum(rate(http_requests_total{endpoint!="/health"}[5m])) > 0.02
+        for: 2m
+        labels:
+          severity: warning
+          service: house-price-api
+        annotations:
+          summary: "Elevated HTTP 5xx error rate on House Price API"
+          description: "Non-health HTTP 5xx ratio exceeded 5% over the last 5 minutes."
+
+      - alert: HousePriceHighLatencyP95
+        expr: >-
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{endpoint="/predict"}[5m]))
+          ) > 0.5
+          and sum(rate(http_request_duration_seconds_count{endpoint="/predict"}[5m])) > 0.05
+        for: 3m
+        labels:
+          severity: warning
+          service: house-price-api
+        annotations:
+          summary: "High p95 prediction latency"
+          description: "POST /predict p95 latency exceeded 500ms over the last 5 minutes."
+
+      - alert: HousePriceReloadFailures
+        expr: >-
+          sum(increase(model_reload_total{status=~"unauthorized|failure|unconfigured"}[5m])) >= 3
+        for: 0m
+        labels:
+          severity: warning
+          service: house-price-api
+        annotations:
+          summary: "Repeated unauthorized or failed model reload attempts"
+          description: "Detected 3 or more non-success /admin/reload calls within the last 5 minutes."
