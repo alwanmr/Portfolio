@@ -10,11 +10,11 @@ My long-term career goal is to become an **AI Engineer**, building a strong foun
 
 ## Technical Skills
 
-- **Programming & Data Analysis:** Python, SQL, Pandas
-- **Data Science:** Exploratory Data Analysis (EDA), data cleaning, data visualization
-- **Machine Learning:** Regression, classification, feature engineering, model evaluation
-- **Libraries & Tools:** Scikit-learn, Jupyter Notebook
-- **MLOps & Deployment:** MLflow (Tracking & Model Registry), FastAPI, Pydantic, Docker & Docker Compose, Prometheus, Grafana, Structured JSON Logging, Statistical Drift Monitoring (PSI, KS, Chi-Square, BH-FDR), pytest
+- **Programming & Data Analysis:** Python, SQL, Pandas, NumPy
+- **Data Science:** Exploratory Data Analysis (EDA), data cleaning, data visualization, hypothesis testing & statistical validation
+- **Machine Learning:** Regression, classification, regularized linear models (Ridge, Lasso), feature engineering, preprocessing pipelines, model evaluation & quality gates
+- **Libraries & Tools:** Scikit-learn, SciPy, XGBoost, Joblib, Matplotlib, Seaborn, Jupyter Notebook, PyYAML, Git
+- **MLOps & Deployment:** MLflow (Tracking & Model Registry), FastAPI, Uvicorn, Pydantic v2, Docker & Docker Compose, Prometheus, Grafana, Structured JSON Logging, Statistical Drift Monitoring (PSI, KS, Chi-Square, BH-FDR), pytest
 
 ## Featured Projects
 
@@ -36,14 +36,25 @@ An experimental study of housing-value prediction using Ridge, LASSO, and Multip
 
 [Explore the project →](./01-housing-value-regression/)
 
-### [02. House Price Prediction — End-to-End MLOps Pipeline](./02-house-price-prediction/)
+### [02. House Price Prediction — End-to-End MLOps Pipeline](./02-house-price-mlops/)
 
-An independent production-style MLOps case study on the **Ames Housing** dataset (`1,460` labeled properties, `79` raw features — separate from the Boston Housing analysis above). Demonstrates how a leak-free `Lasso` pipeline moves from exploration into a monitored, containerized serving stack.
+**MLOps · FastAPI · MLflow · Docker · Monitoring & Drift**
 
-* **Stack:** `Python 3.11` · `scikit-learn` · `MLflow` · `FastAPI` · `Docker Compose` · `Prometheus` · `Grafana` · `pytest`
-* **Highlights:** Quality-gate enforcement (`QG-01`–`QG-05`), Registry alias routing (`@champion` / `@challenger` / `@previous`), zero-restart token-protected hot-reload, structured JSON logging, 14-panel Grafana dashboard, and 3-way statistical drift detection (`PSI`, `KS`, `Chi-Square`, `BH-FDR`) with CI exit codes.
-* **Verified Results:** Holdout Test MAE **`$14,588.88`** (RMSE **`$26,442.07`**, R² **`0.9081`**, MAPE **`7.96%`**) · **`34 / 34`** automated tests passed · **`10 / 10`** synthetic drift shifts caught (`6 / 6` controls clean).
-* **Project Link:** [View repository (`02-house-price-mlops/`)](./02-house-price-mlops/)
+An independent end-to-end MLOps case study on the Ames Housing dataset (`1,460` labeled properties, `79` raw features — separate from the Boston Housing analysis above). The project turns a sparse `Lasso` regression pipeline into a containerized serving system with automated quality gates, alias-based model lifecycle management, live observability, and statistical drift detection (Holdout Test MAE `$14,588.88`, `R² = 0.9081`, `126 / 251` active features, `34 / 34` tests passed).
+
+**Key questions**
+- Why does sparse L1 regularization (`Lasso`) generalize better than tree ensembles on a compact tabular dataset (`1,022` training rows) with `250–251` encoded features?
+- How can automated quality gates block underperforming models from the Registry while enabling zero-restart promotion and rollback via MLflow aliases?
+- How should real-time serving observability (Prometheus, Grafana, structured JSON logs) be separated from offline statistical drift tests (`PSI`, `KS`, `Chi-Square`, `BH-FDR`) without sacrificing latency?
+
+**Project deliverables**
+- [Project documentation](./02-house-price-mlops/README.md)
+- [Research & experimentation notebook](./02-house-price-mlops/notebooks/01_research_and_experimentation.ipynb)
+- [Modular pipeline validation notebook](./02-house-price-mlops/notebooks/02_modular_pipeline_validation.ipynb)
+- [Docker Compose stack (MLflow, FastAPI, Prometheus, Grafana)](./02-house-price-mlops/docker-compose.yml)
+- [3-way statistical drift report](./02-house-price-mlops/reports/drift/drift_comparison_summary.md)
+
+[Explore the project →](./02-house-price-mlops/)
 
 ## More Projects
 
