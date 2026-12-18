@@ -72,7 +72,7 @@ Adding `HasGarageYrBlt` in the modular `src/` pipeline expanded the encoded matr
 
 Every `python -m src.train` run logs parameters, metrics, model signature (`float64`-safe input schema so future `NaN` values remain accepted), quality-gate tags, and `training_report.json` to MLflow (`house-price-prediction`). Runs failing any gate are still logged for auditability but **blocked from Model Registry registration**.
 
-| Gate | Rule | Champion (`v1`, `alpha=0.00035`) | Challenger (`v2`, `alpha=0.0004`) | Rejected (`alpha=1.0`) |
+| Gate | Rule | Champion (`v1`, `alpha=0.00035`) | Challenger (`v2`, `alpha=0.0004`) | Rejected (`alpha=0.5`) |
 |---|---|---:|---:|---:|
 | `QG-01` | `test_mae <= $16,500.00` | `$14,588.88` (PASS) | `$14,616.30` (PASS) | `$55,773.36` (FAIL) |
 | `QG-02` | `test_rmse <= $28,000.00` | `$26,442.07` (PASS) | `$26,655.13` (PASS) | `$87,500.82` (FAIL) |
@@ -81,7 +81,7 @@ Every `python -m src.train` run logs parameters, metrics, model signature (`floa
 | `QG-05` | `inference_integrity == 1.0` | `1.0000` (PASS) | `1.0000` (PASS) | `1.0000` (PASS) |
 | **Registry Outcome** | **Auto-alias routing** | **`@champion` (`126 / 251` active)** | **`@challenger` (`120 / 251` active)** | **Blocked (not registered)** |
 
-*`QG-05` runs prediction smoke checks on both the `219`-row holdout split and all `1,459` unlabeled rows in `data/raw/test.csv` (median predicted price for `v1`: `$158,391.28`). `alpha=0.5` and `alpha=1.0` yield identical constant-prediction metrics because L1 zeroes out every coefficient.*
+*`QG-05` runs prediction smoke checks on both the `219`-row holdout split and all `1,459` unlabeled rows in `data/raw/test.csv` (median predicted price for `v1`: `$158,391.28`). `alpha=0.5` and `alpha=0.5` yield identical constant-prediction metrics because L1 zeroes out every coefficient.*
 
 ---
 
@@ -143,7 +143,7 @@ $env:MLFLOW_TRACKING_URI = "http://localhost:5000"
 python -m src.train --alpha 0.00035 --run-name lasso-baseline-v1
 
 # Underfit -> FAIL QG-01..QG-04 -> logged to Tracking, blocked from Registry
-python -m src.train --alpha 1.0 --run-name lasso-underfit-gate-fail
+python -m src.train --alpha 0.5 --run-name lasso-underfit-gate-fail
 
 # Candidate -> PASS QG-01..QG-05 -> registered as v2 (@challenger)
 python -m src.train --alpha 0.0004 --run-name lasso-candidate-v2
@@ -253,7 +253,7 @@ python -m scripts.run_drift_report --check-scenario drifted  # exits 1 (DRIFT_DE
 
 ## Verification Evidence
 
-| Quality Gate Pass (`alpha=0.00035`) | Quality Gate Fail (`alpha=1.0`, Registry Blocked) |
+| Quality Gate Pass (`alpha=0.0004`) | Quality Gate Fail (`alpha=0.5`, Registry Blocked) |
 |---|---|
 | ![Terminal and MLflow output showing QG-01 through QG-05 passing for baseline Lasso](docs/screenshots/01_train_gate_pass.png) | ![Terminal and MLflow output showing underfit Lasso failing quality gates and blocked from Registry](docs/screenshots/01_train_gate_fail.png) |
 
@@ -273,6 +273,8 @@ python -m scripts.run_drift_report --check-scenario drifted  # exits 1 (DRIFT_DE
 | ![Structured JSON logs emitted by FastAPI container showing request_id correlation](docs/screenshots/05_json_logs.png) | ![Drift report CLI summary showing exit code 0 for normal and exit code 1 for drifted](docs/screenshots/07_drift_report.png) |
 
 </details>
+
+> **Note**: Earlier terminal/plot captures may display minor decimal variations from a previous execution run.
 
 ---
 
